@@ -89,9 +89,10 @@
     "typescript": "^5.9.3"
   },
   "scripts": {
-    "postinstall": "npm install --include=optional sharp",
-    "build": "ray build -e dist",
-    "dev": "ray develop",
+    "postinstall": "npm install --include=optional sharp && node scripts/sync-native-deps.js",
+    "sync-deps": "node scripts/sync-native-deps.js",
+    "build": "node scripts/sync-native-deps.js && ray build -e dist",
+    "dev": "node scripts/sync-native-deps.js && ray develop",
     "fix-lint": "ray lint --fix",
     "lint": "ray lint",
     "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
