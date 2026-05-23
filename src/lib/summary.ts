@@ -14,11 +14,15 @@ export function summarizeResults(results: CompressFileResult[], unsupportedCount
   let replaced = 0;
   let skippedLarger = 0;
   let failed = 0;
+  let fallback = 0;
   let totalOriginalBytes = 0;
   let totalSavedBytes = 0;
   const errors: string[] = [];
 
   for (const result of results) {
+    if (result.usedFallback) {
+      fallback += 1;
+    }
     if (result.outcome === "replaced") {
       replaced += 1;
       totalOriginalBytes += result.originalSize;
@@ -38,6 +42,7 @@ export function summarizeResults(results: CompressFileResult[], unsupportedCount
     skippedLarger,
     failed,
     unsupported: unsupportedCount,
+    fallback,
     totalOriginalBytes,
     totalSavedBytes,
     errors,
@@ -61,6 +66,10 @@ export function buildSuccessMessage(summary: BatchSummary): string {
 
   if (summary.unsupported > 0) {
     parts.push(`${summary.unsupported} unsupported skipped`);
+  }
+
+  if (summary.fallback > 0) {
+    parts.push(`${summary.fallback} used Sharp fallback`);
   }
 
   if (summary.failed > 0) {

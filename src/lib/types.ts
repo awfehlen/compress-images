@@ -6,6 +6,7 @@ export interface CompressFileResult {
   originalSize: number;
   compressedSize: number;
   error?: string;
+  usedFallback?: boolean;
 }
 
 export interface BatchSummary {
@@ -13,6 +14,7 @@ export interface BatchSummary {
   skippedLarger: number;
   failed: number;
   unsupported: number;
+  fallback: number;
   totalOriginalBytes: number;
   totalSavedBytes: number;
   errors: string[];

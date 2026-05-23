@@ -1,42 +1,49 @@
 # Compress Images — Raycast Extension
 
-Compress images selected in Finder locally with [Sharp](https://sharp.pixelplumbing.com). Replaces originals only when the compressed file is smaller (configurable).
+Compress images selected in Finder locally. Uses **jpegoptim**, **pngquant**, **oxipng**, and **Sharp** — no cloud services, no ImageOptim CLI.
 
 ## Usage
 
 1. Select one or more images in Finder.
 2. Open Raycast and run **Compress Images**.
-3. Press Enter — files are compressed in place.
+3. Press Enter — files are compressed in place (replaced only when smaller).
 
-## Supported formats
+## Compression engines
 
-JPEG, PNG, WebP, HEIC, HEIF, TIFF, AVIF
-
-## Finder selection
-
-Raycast reads the Finder selection via `getSelectedFinderItems()`, with an AppleScript fallback when Finder is not the frontmost app. If both fail, focus Finder, keep your selection, and run the command again.
+| Format | Balanced / Maximum | Fast preset |
+|--------|-------------------|-------------|
+| JPEG | jpegoptim (+ Sharp on Maximum) | Sharp |
+| PNG | pngquant → oxipng, or oxipng only (lossless mode) | Sharp |
+| WebP, HEIC, AVIF, TIFF | Sharp | Sharp |
 
 ## Preferences
 
-- **JPEG / WebP Quality** — 1–100 (default: 80)
-- **PNG Compression Level** — 0–9 (default: 9)
-- **Always Replace** — replace originals even when larger
-- **Strip Metadata** — remove EXIF and similar metadata (default: on)
+- **Compression Preset** — Fast (Sharp only), Balanced, or Maximum (slower, smaller files)
+- **PNG Mode** — Maximum (pngquant + oxipng) or Lossless (oxipng only, exact colors)
+- **JPEG / WebP Quality** — default 75
+- **PNG Quality Min/Max** — pngquant range (default 70–90)
+- **Always Replace** — replace even when larger
+- **Strip Metadata** — remove EXIF (default on)
 
-## Development
+## Setup (development)
 
-Requires Node.js 22+ and [Raycast](https://raycast.com).
+Requires Node.js 22+, Raycast, and **Homebrew** (one-time, to bundle arm64 binaries).
 
 ```bash
 nvm use 22
 npm install
+npm run fetch-binaries   # downloads oxipng; extracts pngquant/jpegoptim from Homebrew bottles
 npm run dev
 ```
 
-`sharp` is marked as an `external` dependency so Raycast does not bundle its native binaries. Run `npm run sync-deps` (or `npm run dev`, which syncs automatically) to copy `sharp` into Raycast's extension folder at `~/.config/raycast/extensions/compress-images/node_modules`.
+Import in Raycast → Extensions → `+` → Import Extension.
 
-Import the extension in Raycast → Extensions → `+` → Import Extension → select this folder.
+`sharp` is external and synced via `npm run sync-deps` (runs automatically on `npm run dev`).
+
+## Licenses
+
+Bundled CLI tools include GPL-licensed **pngquant** and **jpegoptim**. Oxipng is MIT. For private local use this is fine; review licenses before redistributing.
 
 ## Privacy
 
-All processing runs on your Mac. No network requests.
+All processing runs on your Mac. No network calls during compression.

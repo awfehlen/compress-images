@@ -15,20 +15,78 @@
   ],
   "preferences": [
     {
+      "name": "compressionPreset",
+      "type": "dropdown",
+      "required": false,
+      "title": "Compression Preset",
+      "description": "Fast uses Sharp only. Balanced and Maximum use pngquant, oxipng, and jpegoptim.",
+      "default": "balanced",
+      "data": [
+        {
+          "title": "Fast (Sharp only)",
+          "value": "fast"
+        },
+        {
+          "title": "Balanced",
+          "value": "balanced"
+        },
+        {
+          "title": "Maximum",
+          "value": "maximum"
+        }
+      ]
+    },
+    {
+      "name": "pngCompressionMode",
+      "type": "dropdown",
+      "required": false,
+      "title": "PNG Mode",
+      "description": "Lossless keeps exact colors. Maximum uses pngquant for smaller files.",
+      "default": "maximum",
+      "data": [
+        {
+          "title": "Maximum (pngquant + oxipng)",
+          "value": "maximum"
+        },
+        {
+          "title": "Lossless (oxipng only)",
+          "value": "lossless"
+        }
+      ]
+    },
+    {
       "name": "jpegQuality",
       "type": "textfield",
       "required": false,
       "title": "JPEG / WebP Quality",
-      "description": "Quality 1–100 (default: 80)",
-      "default": "80",
-      "placeholder": "80"
+      "description": "Quality 1–100 (default: 75)",
+      "default": "75",
+      "placeholder": "75"
+    },
+    {
+      "name": "pngQualityMin",
+      "type": "textfield",
+      "required": false,
+      "title": "PNG Quality Min",
+      "description": "pngquant minimum quality 0–100 (default: 70)",
+      "default": "70",
+      "placeholder": "70"
+    },
+    {
+      "name": "pngQualityMax",
+      "type": "textfield",
+      "required": false,
+      "title": "PNG Quality Max",
+      "description": "pngquant maximum quality 0–100 (default: 90)",
+      "default": "90",
+      "placeholder": "90"
     },
     {
       "name": "pngCompressionLevel",
       "type": "textfield",
       "required": false,
-      "title": "PNG Compression Level",
-      "description": "Compression level 0–9 (default: 9)",
+      "title": "PNG Compression Level (Sharp fallback)",
+      "description": "Sharp PNG level 0–9 when using Fast preset (default: 9)",
       "default": "9",
       "placeholder": "9"
     },
@@ -89,6 +147,7 @@
     "typescript": "^5.9.3"
   },
   "scripts": {
+    "fetch-binaries": "node scripts/fetch-binaries.js",
     "postinstall": "npm install --include=optional sharp && node scripts/sync-native-deps.js",
     "sync-deps": "node scripts/sync-native-deps.js",
     "build": "node scripts/sync-native-deps.js && ray build -e dist",

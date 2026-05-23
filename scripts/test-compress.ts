@@ -1,8 +1,10 @@
+import { join } from "path";
+import { stat } from "fs/promises";
 import { compressImages } from "../src/lib/compress";
 import { summarizeResults, buildSuccessMessage } from "../src/lib/summary";
 import { DEFAULT_PREFERENCES, resolveCompressPreferences } from "../src/utils/preference-values";
-import { stat } from "fs/promises";
-import { join } from "path";
+
+process.env.COMPRESS_IMAGES_ASSETS = join(__dirname, "..", "assets");
 
 const prefs = resolveCompressPreferences(DEFAULT_PREFERENCES);
 

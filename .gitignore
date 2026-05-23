@@ -1,6 +1,7 @@
 node_modules/
 dist/
 test-images/
+scripts/.cache
 .DS_Store
 *.tsbuildinfo
 raycast-env.d.ts
