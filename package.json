@@ -6,8 +6,13 @@
   "icon": "extension-icon.png",
   "author": "aaron",
   "license": "MIT",
-  "platforms": ["macOS"],
-  "categories": ["Applications", "Productivity"],
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Applications",
+    "Productivity"
+  ],
   "preferences": [
     {
       "name": "jpegQuality",
@@ -53,12 +58,27 @@
       "subtitle": "Finder",
       "description": "Compress selected images in Finder and replace originals when smaller",
       "mode": "no-view",
-      "keywords": ["compress", "image", "optimize", "shrink", "png", "jpeg", "webp"]
+      "keywords": [
+        "compress",
+        "image",
+        "optimize",
+        "shrink",
+        "png",
+        "jpeg",
+        "webp"
+      ]
     }
+  ],
+  "external": [
+    "sharp"
   ],
   "dependencies": {
     "@raycast/api": "^1.104.18",
     "sharp": "^0.34.5"
+  },
+  "optionalDependencies": {
+    "@img/sharp-darwin-arm64": "^0.34.5",
+    "@img/sharp-libvips-darwin-arm64": "^1.2.4"
   },
   "devDependencies": {
     "@raycast/eslint-config": "^2.1.1",
@@ -69,6 +89,7 @@
     "typescript": "^5.9.3"
   },
   "scripts": {
+    "postinstall": "npm install --include=optional sharp",
     "build": "ray build -e dist",
     "dev": "ray develop",
     "fix-lint": "ray lint --fix",

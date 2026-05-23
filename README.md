@@ -33,6 +33,8 @@ npm install
 npm run dev
 ```
 
+`sharp` is marked as an `external` dependency in `package.json` so Raycast does not bundle its native binaries (which causes the "Could not load the sharp module using the darwin-arm64 runtime" error). After `npm install`, restart development mode (`npm run dev`) and reload the extension in Raycast.
+
 Import the extension in Raycast → Extensions → `+` → Import Extension → select this folder.
 
 ## Privacy
